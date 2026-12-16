@@ -1,0 +1,8 @@
+# Install the CUDA-compatible PyTorch build separately.
+transformers==4.56.2
+trl==0.22.2
+peft==0.17.1
+accelerate==1.10.1
+datasets==4.8.4
+sacremoses==0.1.1
+ipykernel>=6.29

@@ -1,0 +1,24 @@
+.git
+.env
+.DS_Store
+.pytest_cache
+.venv
+__pycache__
+*.py[cod]
+*.db
+frontend
+logs
+temp
+.private
+test
+docs
+medical_sft_outputs*
+consultant/finetune
+# Keep local evidence, uploads and evaluation outputs out of the build context.
+/knowledge
+/document
+/uploads
+/eval
+/scripts
+/knowledge_db
+/.env.*

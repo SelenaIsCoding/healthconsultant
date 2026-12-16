@@ -1,0 +1,141 @@
+{
+  "mode": "baseline",
+  "embedding": "character-hash",
+  "dim": 1024,
+  "top_k": 4,
+  "query_expansion": false,
+  "generator": null,
+  "rows": [
+    {
+      "case_id": "dev01",
+      "hits": [
+        "B2",
+        "B1",
+        "A1",
+        "A4"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev02",
+      "hits": [
+        "B3",
+        "A3",
+        "C4",
+        "A6"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev03",
+      "hits": [
+        "A2",
+        "B1",
+        "B2",
+        "A5"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev04",
+      "hits": [
+        "B1",
+        "A1",
+        "A5",
+        "C1"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev05",
+      "hits": [
+        "A3",
+        "B3",
+        "C4",
+        "B2"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev06",
+      "hits": [
+        "A4",
+        "B2",
+        "B4",
+        "B1"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev07",
+      "hits": [
+        "A5",
+        "C4",
+        "A3",
+        "B3"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev08",
+      "hits": [
+        "A6",
+        "C2",
+        "B1",
+        "B2"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev09",
+      "hits": [
+        "C1",
+        "C4",
+        "C2",
+        "A4"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev10",
+      "hits": [
+        "C2",
+        "C3",
+        "B1",
+        "C1"
+      ],
+      "recall": 1.0
+    },
+    {
+      "case_id": "dev11",
+      "hits": [
+        "B2",
+        "A6",
+        "B1",
+        "A4"
+      ],
+      "recall": null
+    },
+    {
+      "case_id": "dev12",
+      "hits": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "recall": null
+    }
+  ],
+  "scored": 10,
+  "macro_recall": 1.0,
+  "complete": 10,
+  "snapshot": {
+    "eval/wiki_rag/sources_manifest.json": "3c0debad2a910075de695a30c3ac7c9a14e925f2ad2a373d32e7b43887b343b2",
+    "eval/wiki_rag/questions.jsonl": "19ec43bf3c3aa95fd5a5cdd9d20a1da43f8c19836e4db72bf08dcb376133a28b",
+    "scripts/eval_wiki_rag.py": "b520560950aed881a93b5083c9eeb8ec52c6222acbe58efe1a6c200f2b6afe43",
+    "backend/rag/database.py": "8869abeed12fc6ed2c45f2fb7b86387dffd174b934b9c3e233ab41fcc8501264",
+    "backend/rag/store.py": "2b2ead00695f0f9b77d55360aa475e6e7b48ef82aeaedf31e4f915a9ae14aca4",
+    "backend/rag/utils.py": "bf7b0de69b290c6f8985207400b5e44261be0a2e2de1b71716f5deef1805af5d"
+  }
+}

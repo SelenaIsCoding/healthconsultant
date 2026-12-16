@@ -1,0 +1,55 @@
+{
+  "scope": "isolated production functions with stubbed answer decision; no LLM, database or full graph",
+  "cases": [
+    {
+      "required_skill": "report_reader",
+      "failed_attempt_present": false,
+      "next_action": "call_skill",
+      "forced_skill": "report_reader",
+      "result_branch": "continue",
+      "premature_answer": false
+    },
+    {
+      "required_skill": "report_reader",
+      "failed_attempt_present": true,
+      "next_action": "answer",
+      "forced_skill": null,
+      "result_branch": "continue",
+      "premature_answer": true
+    },
+    {
+      "required_skill": "medicine_reader",
+      "failed_attempt_present": false,
+      "next_action": "call_skill",
+      "forced_skill": "medicine_reader",
+      "result_branch": "continue",
+      "premature_answer": false
+    },
+    {
+      "required_skill": "medicine_reader",
+      "failed_attempt_present": true,
+      "next_action": "answer",
+      "forced_skill": null,
+      "result_branch": "continue",
+      "premature_answer": true
+    },
+    {
+      "required_skill": "mental_support",
+      "failed_attempt_present": false,
+      "next_action": "call_skill",
+      "forced_skill": "mental_support",
+      "result_branch": "continue",
+      "premature_answer": false
+    },
+    {
+      "required_skill": "mental_support",
+      "failed_attempt_present": true,
+      "next_action": "answer",
+      "forced_skill": null,
+      "result_branch": "continue",
+      "premature_answer": true
+    }
+  ],
+  "failed_required_variants": 3,
+  "failed_required_variants_allowing_answer": 3
+}

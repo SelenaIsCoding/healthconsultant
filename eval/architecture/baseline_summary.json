@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-14",
+  "python": "3.11.10",
+  "pytest": {
+    "tests": 67,
+    "failures": 1,
+    "errors": 1,
+    "skipped": 3,
+    "passed": 62,
+    "exit_code": 1,
+    "command": "python -m pytest test --continue-on-collection-errors --junitxml=/tmp/healthconsultant-tests-continued.xml -q -rs",
+    "limitation": "3 skips include module-level skips; test count is not total repository test functions"
+  },
+  "frontend_tests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "frontend_build": {
+    "success": true,
+    "vite": "6.4.2"
+  },
+  "wiki_experiment": {
+    "status": "not_run",
+    "reason": "Wiki compiler, published-page index and combined retriever not implemented",
+    "delta": null
+  },
+  "file_sha256": {
+    "backend/workflow/autonomous.py": "674310dc8a89519d0180434f6957d664cf3f3b6e5f9f3be75b23c86ae8e5b7a7",
+    "backend/workflow/nodes.py": "9e0b1fdf7f0da884885e9f5a86455fc566a996150aabe159b021af840f84fdb4",
+    "backend/rag/utils.py": "bf7b0de69b290c6f8985207400b5e44261be0a2e2de1b71716f5deef1805af5d",
+    "scripts/eval_action_completion.py": "7b537d4baa240de73daf60f2ea101ecfce46a27a621ccfe29313a3e015de2ade"
+  }
+}

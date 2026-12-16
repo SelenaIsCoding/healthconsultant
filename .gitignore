@@ -1,0 +1,76 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.private/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python environments, packaging and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Frontend dependencies and generated bundles
+node_modules/
+.vite/
+*.tsbuildinfo
+
+# Application runtime and local data (keep backend/knowledge and test/knowledge)
+/knowledge/
+/document/
+/uploads/
+/knowledge_db/
+/temp/
+/temp_datasets/
+/run/cache/
+cache/
+logs/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.faiss
+*.npy
+*.npz
+
+# Training runs, weights and model caches
+/medical_sft_outputs*/
+models/
+checkpoint-*/
+/consultant/finetune/temp/
+/consultant/finetune/output/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+
+# Editor and workstation files
+.DS_Store
+.vscode/
+.idea/
+.ci
+/version.txt
+
+# Jupyter autosaves
+.ipynb_checkpoints/
+
+# Local-only issue tracker
+/.scratch/

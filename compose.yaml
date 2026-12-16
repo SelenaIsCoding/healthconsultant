@@ -1,0 +1,85 @@
+name: healthconsultant
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      APP_DATABASE_URL: ""
+      RAG_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-healthconsultant}
+    command: ["python", "-m", "backend.migrations", "upgrade"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker:
+    profiles: ["knowledge"]
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      APP_DATABASE_URL: ""
+      RAG_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-healthconsultant}
+    command: ["python", "-m", "backend.knowledge.worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      APP_DATABASE_URL: ""
+      VUE_API_PORT: "8787"
+      RAG_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-healthconsultant}
+      RUNNING_IN_DOCKER: "true"
+    volumes:
+      - ./knowledge:/app/knowledge:ro
+    expose:
+      - "8787"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/api/health')"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-healthconsultant}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

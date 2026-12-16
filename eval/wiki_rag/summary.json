@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "recall": 0.96,
+    "complete": 46,
+    "gold_covered": 38,
+    "exact": 38,
+    "invalid": 0,
+    "abstain": 5,
+    "emergency": 5,
+    "malformed": 0
+  },
+  "wiki_only": {
+    "recall": 0.7,
+    "complete": 31,
+    "gold_covered": 29,
+    "exact": 28,
+    "invalid": 0,
+    "abstain": 5,
+    "emergency": 5,
+    "malformed": 0
+  },
+  "wiki_source": {
+    "recall": 0.96,
+    "complete": 46,
+    "gold_covered": 39,
+    "exact": 38,
+    "invalid": 0,
+    "abstain": 5,
+    "emergency": 5,
+    "malformed": 0
+  }
+}

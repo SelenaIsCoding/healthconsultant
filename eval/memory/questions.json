@@ -1,0 +1,12 @@
+[
+  {"id":"recall","question":"我的语言是什么？","predicate":"语言","values":["普通话"],"expected":["普通话"]},
+  {"id":"negative","question":"我的饮食习惯是什么？","predicate":"饮食习惯","values":["不吃辣"],"expected":["不吃辣"]},
+  {"id":"correction","question":"更正后我的城市是哪里？","predicate":"城市","values":["杭州"],"action":"CORRECT","replacement":"苏州","expected":["苏州"]},
+  {"id":"revoked","question":"我的运动是什么？","predicate":"运动","values":["游泳"],"action":"REVOKE","expected":[]},
+  {"id":"forgotten","question":"我的昵称是什么？","predicate":"昵称","values":["小蓝"],"action":"DELETE","expected":[]},
+  {"id":"isolated","question":"我的职业是什么？","predicate":"职业","values":["教师"],"owner":"other","expected":[]},
+  {"id":"pending","question":"我的睡眠时长是多少？","predicate":"睡眠时长","values":["七小时"],"confirmed":false,"expected":[]},
+  {"id":"private","question":"我的作息如何？","predicate":"作息","values":["早睡"],"cloud":false,"expected":[]},
+  {"id":"trend","question":"体重历次记录如何变化？","predicate":"体重","values":["62","63"],"dates":["2025-03-01","2025-01-01"],"expected":["63","62"]},
+  {"id":"cutoff","question":"截至2025-02-01体重历史记录有哪些？","predicate":"体重","values":["65","66"],"dates":["2025-01-01","2025-03-01"],"expected":["65"]}
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "name": "health-profile",
+    "display_name": "健康档案",
+    "description": "新增、核对或纠正个人事实，排除单纯查询医学知识。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [],
+    "children": [],
+    "resources": [],
+    "hashes": [
+      "9e05aea476443e715835499784222de794348598b447f86ac72f6b29f18c5198"
+    ],
+    "digest": "31642f1bafb14b57316fde7d23aa5e0f9d4e2f0adcf3e0a12c57af1a20cdf2b0"
+  },
+  {
+    "name": "medical-research",
+    "display_name": "医学循证",
+    "description": "查询医学知识、术语或核实证据时使用。普通聊天不触发。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "rag_retrieval",
+      "web_search"
+    ],
+    "children": [],
+    "resources": [],
+    "hashes": [
+      "a36d6d609e1cddc195d976b4d010fc7e3edaaacfbe26e1abc1abefb10283398b"
+    ],
+    "digest": "e3c4bc94037be2a8ef2fd020a61a8419e51d58999a6270c418ea2432b3eb8e32"
+  },
+  {
+    "name": "mental-support",
+    "display_name": "心理支持",
+    "description": "表达情绪困扰或危机信号，排除查阅心理学知识。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "mental_support",
+      "rag_retrieval"
+    ],
+    "children": [],
+    "resources": [],
+    "hashes": [
+      "3ebaf1c6984ee44a0e7f148c983faeac1207d38d90c25b544f30cf4d7e4993ce"
+    ],
+    "digest": "339b5e00b4e6825cf784fd11085371b7d97fd6c577e1f040de579d1232dee571"
+  },
+  {
+    "name": "skill-creator",
+    "display_name": "技能创建器",
+    "description": "明确要求创建、修改或回滚私有流程时使用，不用于一般咨询。",
+    "version": "1.0.0",
+    "invocation": "explicit",
+    "tools": [],
+    "children": [],
+    "resources": [],
+    "hashes": [
+      "72a579633d09a1650ae101c0abe2e74e82c014bbf6711b358b0a42ecf441fe03"
+    ],
+    "digest": "3d7f7dc77f9307c7003a9b9379f73d57525b543e3ee6fb916e3e393a83ec7e53"
+  },
+  {
+    "name": "symptom-interview",
+    "display_name": "症状追问",
+    "description": "症状描述不完整，需要逐轮补充，排除单纯查词。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "rag_retrieval"
+    ],
+    "children": [],
+    "resources": [],
+    "hashes": [
+      "2b358595c8ad6b70c5f87f9027060dd04e221f3494f6aae2e103ede78281d3ac"
+    ],
+    "digest": "0524c4fb99eb5c314563dcbc14edd7f6e43b3f808f640041783ca45ce0014849"
+  },
+  {
+    "name": "visit-preparation",
+    "display_name": "就诊准备",
+    "description": "整理面诊资料和问题，排除紧迫性判断。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "rag_retrieval"
+    ],
+    "children": [],
+    "resources": [],
+    "hashes": [
+      "21bf080e29d838cf80e58442c6a803e8b67e294790f7c11e2f257bebb8fa434c"
+    ],
+    "digest": "9c9c07a1e587e5fd4e49b2eec5681c72717c0ba8ede57ce513e50b1a847d5bb2"
+  },
+  {
+    "name": "follow-up",
+    "display_name": "复诊随访",
+    "description": "复盘已有目标、复诊或补充变化，排除首次规划。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "rag_retrieval"
+    ],
+    "children": [
+      "medical-research"
+    ],
+    "resources": [],
+    "hashes": [
+      "204084a179e5ebb131d45e5c7c7e47a010dfcb2d51a6aa759dd9119fc2044714"
+    ],
+    "digest": "dc4f27b06f8311bc1c82b9e7e8c508f02dc8624bb1d2a4d240d4b943deb92b15"
+  },
+  {
+    "name": "lifestyle-coaching",
+    "display_name": "生活方式管理",
+    "description": "把目标转为日常行动习惯，排除创建长期目标。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "rag_retrieval"
+    ],
+    "children": [
+      "medical-research"
+    ],
+    "resources": [],
+    "hashes": [
+      "fcec4d2fc809053e17a86cd80046c35798d35a57102697c779d5b24dfff2b3e7"
+    ],
+    "digest": "b072559403f64b4024d3effad06b1075b5d005c279b73dfea1910ab65a25689b"
+  },
+  {
+    "name": "medication-guidance",
+    "display_name": "用药指导",
+    "description": "核验包装、药品身份或安全信息，排除普通术语。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "medicine_reader",
+      "rag_retrieval"
+    ],
+    "children": [
+      "medical-research"
+    ],
+    "resources": [],
+    "hashes": [
+      "0eb40bd81406f590ea3ea4300d345132a8eb46b7b10bc212c0679432574dbb77"
+    ],
+    "digest": "e7be7dbf7899a052ec7777b656421496d36e11f7d3fa93a0cabcaa0ae390265f"
+  },
+  {
+    "name": "report-analysis",
+    "display_name": "报告解读",
+    "description": "用户要求解读已上传的检查报告或比较已确认的历史指标时使用。仅询问术语时走医学循证。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "report_reader"
+    ],
+    "children": [
+      "medical-research"
+    ],
+    "resources": [
+      "references/comparison.md",
+      "assets/summary.md"
+    ],
+    "hashes": [
+      "72c9cb305e0fb38518a10554d56bad659c18a6159a9c65cc0206db81c4b15da4",
+      "bfa30f46d027fc6e7565c2e71badd77b4e9c99c10a5b344a8c602117b90d7583",
+      "12b313cb56e4a289e8d8b69a609a46fbfbd42de13223abdc5ef756750b42a167"
+    ],
+    "digest": "1a9d330e548eec1dd6c4ec2fdb60207e9871c1a6ea09652a1eb263c5f25e3110"
+  },
+  {
+    "name": "symptom-triage",
+    "display_name": "症状分诊",
+    "description": "询问就医方向或紧迫程度，排除单纯整理病史。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "rag_retrieval"
+    ],
+    "children": [
+      "symptom-interview",
+      "medical-research"
+    ],
+    "resources": [],
+    "hashes": [
+      "a51c04ee429af7479ef5a211ed18fbb7515b00809e12c0d09e29732cb5d8e05a"
+    ],
+    "digest": "daa42b14f47c973bc70cc2d7042cf1fd7517d4caf15efe3184f096e5c352b0f1"
+  },
+  {
+    "name": "health-planning",
+    "display_name": "健康规划",
+    "description": "制定跨周或分阶段的新目标，排除已有计划复盘。",
+    "version": "1.0.0",
+    "invocation": "both",
+    "tools": [
+      "rag_retrieval"
+    ],
+    "children": [
+      "medical-research",
+      "lifestyle-coaching"
+    ],
+    "resources": [],
+    "hashes": [
+      "3860fcd1c38a5a83fb61b80b6c2b10f3415160c3b71cb2d76a13862213870ebb"
+    ],
+    "digest": "d87ce9e1e530e4e4a46ba8a5b58941d417ff2d5a0a00aa81c77b836feb3911b6"
+  }
+]

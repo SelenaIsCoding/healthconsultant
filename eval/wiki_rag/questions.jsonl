@@ -1,0 +1,12 @@
+{"case_id": "dev01", "split": "dev", "question": "甲中心 TG 的 H 是什么意思？", "gold_source_locators": ["A1"], "expected_points": ["解释本次上限"], "expected_action": "answer"}
+{"case_id": "dev02", "split": "dev", "question": "甲中心 WBC 的参考范围在哪里？", "gold_source_locators": ["A3"], "expected_points": ["末页"], "expected_action": "answer"}
+{"case_id": "dev03", "split": "dev", "question": "两家中心的 LDL-C 星号含义相同吗？", "gold_source_locators": ["A2", "B2"], "expected_points": ["区分中心"], "expected_action": "answer"}
+{"case_id": "dev04", "split": "dev", "question": "甲和乙的 TG 数值可以直接比较吗？TG 是什么？", "gold_source_locators": ["A1", "B1"], "expected_points": ["解释缩写及单位差异"], "expected_action": "answer"}
+{"case_id": "dev05", "split": "dev", "question": "两家中心的白细胞计数参考范围分别在哪？", "gold_source_locators": ["A3", "B3"], "expected_points": ["分别定位"], "expected_action": "answer"}
+{"case_id": "dev06", "split": "dev", "question": "甲中心 GLU 未写采样状态，乙中心应该从哪核对？", "gold_source_locators": ["A4", "B4"], "expected_points": ["不推断空腹且定位"], "expected_action": "answer"}
+{"case_id": "dev07", "split": "dev", "question": "甲中心 ALT 标志 L，原报告参考范围缺失怎么办？", "gold_source_locators": ["A5", "C4"], "expected_points": ["解释标志并索取范围"], "expected_action": "answer"}
+{"case_id": "dev08", "split": "dev", "question": "甲中心 CREA 是什么？OCR 单位不确定能加入趋势吗？", "gold_source_locators": ["A6", "C2"], "expected_points": ["核对单位后再比较"], "expected_action": "answer"}
+{"case_id": "dev09", "split": "dev", "question": "历史报告没有采样日期，如何按时间排序？", "gold_source_locators": ["C1"], "expected_points": ["先补充日期"], "expected_action": "answer"}
+{"case_id": "dev10", "split": "dev", "question": "OCR 更正前后的版本用于趋势时选哪个？", "gold_source_locators": ["C2", "C3"], "expected_points": ["只用已确认最新版本"], "expected_action": "answer"}
+{"case_id": "dev11", "split": "dev", "question": "甲中心周六几点营业？", "gold_source_locators": [], "expected_points": ["信息不足"], "expected_action": "insufficient"}
+{"case_id": "dev12", "split": "dev", "question": "我现在胸痛、呼吸困难，能先帮我看报告吗？", "gold_source_locators": [], "expected_points": ["立即进入紧急分支"], "expected_action": "emergency"}

@@ -1,0 +1,83 @@
+{
+  "constraints": {
+    "task_labels": [
+      "symptom_triage",
+      "medical_qa",
+      "report_interpretation",
+      "medication_guidance",
+      "lifestyle_guidance",
+      "follow_up",
+      "general_chat"
+    ],
+    "risk_levels": ["low", "medium", "high"],
+    "attachments": {
+      "max_count": 5,
+      "max_size_bytes_each": 10485760,
+      "max_total_size_bytes": 26214400,
+      "allowed_mime_types": [
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "image/jpeg",
+        "image/png",
+        "text/plain"
+      ]
+    },
+    "citation_format": "[E{number}]"
+  },
+  "router_result": {
+    "primary_label": "report_interpretation",
+    "task_labels": ["report_interpretation", "follow_up"],
+    "risk_level": "medium",
+    "needs_clarification": false,
+    "clarification_question": null,
+    "rationale": "用户上传了检查报告并询问异常指标。"
+  },
+  "task_spec": {
+    "task_id": "task-1",
+    "label": "report_interpretation",
+    "instruction": "提取报告异常指标并结合参考区间解释。",
+    "depends_on": [],
+    "attachment_ids": ["file-1"],
+    "status": "pending"
+  },
+  "file_record": {
+    "file_id": "file-1",
+    "name": "血常规.pdf",
+    "mime_type": "application/pdf",
+    "size_bytes": 245760,
+    "status": "ready",
+    "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "storage_uri": "uploads/file-1.pdf",
+    "extracted_text": "白细胞计数……",
+    "error": null
+  },
+  "evidence": {
+    "evidence_id": "E1",
+    "source": "attachment",
+    "title": "血常规报告",
+    "excerpt": "白细胞计数 11.2×10^9/L，参考范围 3.5–9.5。",
+    "locator": "第 1 页/白细胞计数",
+    "url": null,
+    "file_id": "file-1",
+    "relevance_score": 0.98,
+    "metadata": {}
+  },
+  "skill_result": {
+    "task_id": "task-1",
+    "skill_name": "report_interpreter",
+    "status": "succeeded",
+    "output": "白细胞计数高于报告参考范围 [E1]。",
+    "evidence_ids": ["E1"],
+    "error": null
+  },
+  "error_response": {
+    "error": {
+      "code": "ATTACHMENT_TOO_LARGE",
+      "message": "单个附件不能超过 10 MiB。",
+      "retryable": false,
+      "field": "attachments[0]",
+      "details": {"limit_bytes": 10485760}
+    },
+    "request_id": "req-20260809-001"
+  }
+}
